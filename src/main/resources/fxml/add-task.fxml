@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.taskscheduler.controller.AddTaskController"
+      spacing="20" style="-fx-background-color: #f5f5f5;" maxWidth="600">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <!-- Title -->
+    <Label text="Add New Task" style="-fx-text-fill: #2c3e50;">
+        <font>
+            <Font name="Arial Bold" size="28"/>
+        </font>
+    </Label>
+
+    <!-- Form Grid -->
+    <GridPane hgap="10" vgap="15" style="-fx-background-color: white; -fx-background-radius: 5;">
+        <padding>
+            <Insets top="20" right="20" bottom="20" left="20"/>
+        </padding>
+
+        <!-- Task Title -->
+        <Label text="Task Title:" GridPane.columnIndex="0" GridPane.rowIndex="0">
+            <font>
+                <Font name="Arial" size="14"/>
+            </font>
+        </Label>
+        <TextField fx:id="titleField" promptText="Enter task title" prefWidth="400"
+                   GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <!-- Description -->
+        <Label text="Description:" GridPane.columnIndex="0" GridPane.rowIndex="1">
+            <font>
+                <Font name="Arial" size="14"/>
+            </font>
+        </Label>
+        <TextArea fx:id="descriptionArea" promptText="Enter task description"
+                  prefRowCount="3" prefWidth="400" wrapText="true"
+                  GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <!-- Priority -->
+        <Label text="Priority:" GridPane.columnIndex="0" GridPane.rowIndex="2">
+            <font>
+                <Font name="Arial" size="14"/>
+            </font>
+        </Label>
+        <!-- REMOVE THE <items> SECTION - Just keep the ComboBox -->
+        <ComboBox fx:id="priorityComboBox" prefWidth="400"
+                  GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+        <!-- Deadline -->
+        <Label text="Deadline:" GridPane.columnIndex="0" GridPane.rowIndex="3">
+            <font>
+                <Font name="Arial" size="14"/>
+            </font>
+        </Label>
+        <DatePicker fx:id="deadlinePicker" prefWidth="400"
+                    GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+        <!-- Duration -->
+        <Label text="Duration (mins):" GridPane.columnIndex="0" GridPane.rowIndex="4">
+            <font>
+                <Font name="Arial" size="14"/>
+            </font>
+        </Label>
+        <TextField fx:id="durationField" promptText="Estimated duration in minutes"
+                   prefWidth="400" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+        <!-- Tags -->
+        <Label text="Tags:" GridPane.columnIndex="0" GridPane.rowIndex="5">
+            <font>
+                <Font name="Arial" size="14"/>
+            </font>
+        </Label>
+        <TextField fx:id="tagsField" promptText="Enter tags separated by commas"
+                   prefWidth="400" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+
+        <!-- Dependencies -->
+        <Label text="Depends On:" GridPane.columnIndex="0" GridPane.rowIndex="6">
+            <font>
+                <Font name="Arial" size="14"/>
+            </font>
+        </Label>
+        <ComboBox fx:id="dependencyComboBox" prefWidth="400"
+                  GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+    </GridPane>
+
+    <!-- Buttons -->
+    <HBox spacing="10">
+        <Button fx:id="saveButton" text="Save Task" onAction="#saveTask"
+                style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 30;"/>
+        <Button fx:id="clearButton" text="Clear" onAction="#clearForm"
+                style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 30;"/>
+    </HBox>
+
+</VBox>

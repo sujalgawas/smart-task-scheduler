@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.taskscheduler.controller.DashboardController"
+      spacing="15" style="-fx-background-color: #f5f5f5;">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <!-- Title -->
+    <Label text="Dashboard" style="-fx-text-fill: #2c3e50;">
+        <font>
+            <Font name="Arial Bold" size="28"/>
+        </font>
+    </Label>
+
+    <!-- Statistics Cards -->
+    <HBox fx:id="statsBox" spacing="15">
+        <padding>
+            <Insets top="10" bottom="10"/>
+        </padding>
+
+        <VBox fx:id="totalTasksCard" spacing="5" style="-fx-background-color: white; -fx-background-radius: 5; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);" prefWidth="200">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+            <Label text="Total Tasks" style="-fx-text-fill: #7f8c8d;">
+                <font>
+                    <Font name="Arial" size="14"/>
+                </font>
+            </Label>
+            <Label fx:id="totalTasksLabel" text="0" style="-fx-text-fill: #3498db;">
+                <font>
+                    <Font name="Arial Bold" size="24"/>
+                </font>
+            </Label>
+        </VBox>
+
+        <VBox fx:id="completedTasksCard" spacing="5" style="-fx-background-color: white; -fx-background-radius: 5; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);" prefWidth="200">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+            <Label text="Completed" style="-fx-text-fill: #7f8c8d;">
+                <font>
+                    <Font name="Arial" size="14"/>
+                </font>
+            </Label>
+            <Label fx:id="completedTasksLabel" text="0" style="-fx-text-fill: #2ecc71;">
+                <font>
+                    <Font name="Arial Bold" size="24"/>
+                </font>
+            </Label>
+        </VBox>
+
+        <VBox fx:id="pendingTasksCard" spacing="5" style="-fx-background-color: white; -fx-background-radius: 5; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);" prefWidth="200">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+            <Label text="Pending" style="-fx-text-fill: #7f8c8d;">
+                <font>
+                    <Font name="Arial" size="14"/>
+                </font>
+            </Label>
+            <Label fx:id="pendingTasksLabel" text="0" style="-fx-text-fill: #f39c12;">
+                <font>
+                    <Font name="Arial Bold" size="24"/>
+                </font>
+            </Label>
+        </VBox>
+
+        <VBox fx:id="completionRateCard" spacing="5" style="-fx-background-color: white; -fx-background-radius: 5; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);" prefWidth="200">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+            <Label text="Completion Rate" style="-fx-text-fill: #7f8c8d;">
+                <font>
+                    <Font name="Arial" size="14"/>
+                </font>
+            </Label>
+            <Label fx:id="completionRateLabel" text="0%" style="-fx-text-fill: #9b59b6;">
+                <font>
+                    <Font name="Arial Bold" size="24"/>
+                </font>
+            </Label>
+        </VBox>
+    </HBox>
+
+    <!-- Recent Tasks Section -->
+    <Label text="Recent Tasks" style="-fx-text-fill: #2c3e50;">
+        <font>
+            <Font name="Arial Bold" size="18"/>
+        </font>
+    </Label>
+
+    <TableView fx:id="taskTable" prefHeight="300">
+        <columns>
+            <TableColumn fx:id="titleColumn" text="Title" prefWidth="200"/>
+            <TableColumn fx:id="priorityColumn" text="Priority" prefWidth="80"/>
+            <TableColumn fx:id="statusColumn" text="Status" prefWidth="100"/>
+            <TableColumn fx:id="deadlineColumn" text="Deadline" prefWidth="150"/>
+            <TableColumn fx:id="actionColumn" text="Actions" prefWidth="150"/>
+        </columns>
+    </TableView>
+
+    <!-- Next Suggested Task -->
+    <VBox fx:id="nextTaskBox" spacing="10" style="-fx-background-color: white; -fx-background-radius: 5; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);">
+        <padding>
+            <Insets top="15" right="15" bottom="15" left="15"/>
+        </padding>
+
+        <Label text="Next Suggested Task" style="-fx-text-fill: #2c3e50;">
+            <font>
+                <Font name="Arial Bold" size="16"/>
+            </font>
+        </Label>
+
+        <Label fx:id="nextTaskLabel" text="No tasks available" style="-fx-text-fill: #7f8c8d;">
+            <font>
+                <Font name="Arial" size="14"/>
+            </font>
+        </Label>
+
+        <Label fx:id="nextTaskPriorityLabel" text="" style="-fx-text-fill: #7f8c8d;">
+            <font>
+                <Font name="Arial" size="12"/>
+            </font>
+        </Label>
+    </VBox>
+
+</VBox>

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.taskscheduler.controller.FocusModeController"
+      spacing="30" alignment="CENTER"
+      style="-fx-background-color: linear-gradient(to bottom, #2c3e50, #34495e);">
+
+    <padding>
+        <Insets top="40" right="40" bottom="40" left="40"/>
+    </padding>
+
+    <!-- Title -->
+    <Label text="Focus Mode" style="-fx-text-fill: white;">
+        <font>
+            <Font name="Arial Bold" size="32"/>
+        </font>
+    </Label>
+
+    <!-- Current Task Display -->
+    <VBox spacing="10" alignment="CENTER">
+        <Label text="Current Task:" style="-fx-text-fill: #bdc3c7;">
+            <font>
+                <Font name="Arial" size="16"/>
+            </font>
+        </Label>
+        <Label fx:id="taskLabel" text="No task selected" wrapText="true"
+               maxWidth="600" style="-fx-text-fill: #ecf0f1;" alignment="CENTER">
+            <font>
+                <Font name="Arial Bold" size="24"/>
+            </font>
+        </Label>
+    </VBox>
+
+    <!-- Timer Display -->
+    <Label fx:id="timerLabel" text="00:00" style="-fx-text-fill: #3498db;">
+        <font>
+            <Font name="Arial Bold" size="72"/>
+        </font>
+    </Label>
+
+    <!-- Progress Bar -->
+    <ProgressBar fx:id="progressBar" progress="0" prefWidth="400" prefHeight="20"
+                 style="-fx-accent: #2ecc71;"/>
+
+    <!-- Task Info -->
+    <VBox spacing="5" alignment="CENTER">
+        <Label fx:id="priorityLabel" text="" style="-fx-text-fill: #ecf0f1;">
+            <font>
+                <Font name="Arial" size="14"/>
+            </font>
+        </Label>
+        <Label fx:id="estimatedTimeLabel" text="" style="-fx-text-fill: #ecf0f1;">
+            <font>
+                <Font name="Arial" size="14"/>
+            </font>
+        </Label>
+    </VBox>
+
+    <!-- Control Buttons -->
+    <VBox spacing="15" alignment="CENTER">
+        <Button fx:id="loadTaskButton" text="Load Next Task" onAction="#loadNextTask"
+                prefWidth="200"
+                style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-size: 16px; -fx-padding: 15 40;"/>
+
+        <HBox spacing="15" alignment="CENTER">
+            <Button fx:id="startButton" text="Start" onAction="#startTimer"
+                    prefWidth="120"
+                    style="-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-font-size: 16px; -fx-padding: 15 30;"/>
+            <Button fx:id="pauseButton" text="Pause" onAction="#pauseTimer"
+                    prefWidth="120"
+                    style="-fx-background-color: #f39c12; -fx-text-fill: white; -fx-font-size: 16px; -fx-padding: 15 30;"/>
+            <Button fx:id="resetButton" text="Reset" onAction="#resetTimer"
+                    prefWidth="120"
+                    style="-fx-background-color: #e67e22; -fx-text-fill: white; -fx-font-size: 16px; -fx-padding: 15 30;"/>
+        </HBox>
+
+        <Button fx:id="completeButton" text="Complete Task" onAction="#completeTask"
+                prefWidth="200"
+                style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-size: 16px; -fx-padding: 15 40;"/>
+    </VBox>
+
+    <!-- Statistics -->
+    <HBox spacing="30" alignment="CENTER" style="-fx-background-color: rgba(255,255,255,0.1); -fx-padding: 15; -fx-background-radius: 10;">
+        <VBox spacing="5" alignment="CENTER">
+            <Label text="Tasks Today" style="-fx-text-fill: #bdc3c7;">
+                <font>
+                    <Font name="Arial" size="12"/>
+                </font>
+            </Label>
+            <Label fx:id="tasksCompletedTodayLabel" text="0" style="-fx-text-fill: #2ecc71;">
+                <font>
+                    <Font name="Arial Bold" size="20"/>
+                </font>
+            </Label>
+        </VBox>
+
+        <Separator orientation="VERTICAL" prefHeight="50" style="-fx-background-color: #7f8c8d;"/>
+
+        <VBox spacing="5" alignment="CENTER">
+            <Label text="Focus Time" style="-fx-text-fill: #bdc3c7;">
+                <font>
+                    <Font name="Arial" size="12"/>
+                </font>
+            </Label>
+            <Label fx:id="totalFocusTimeLabel" text="0 min" style="-fx-text-fill: #3498db;">
+                <font>
+                    <Font name="Arial Bold" size="20"/>
+                </font>
+            </Label>
+        </VBox>
+    </HBox>
+
+</VBox>

@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.taskscheduler.controller.AnalyticsController"
+      spacing="20" style="-fx-background-color: #f5f5f5;">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <!-- Title -->
+    <HBox alignment="CENTER_LEFT" spacing="20">
+        <Label text="Analytics Dashboard" style="-fx-text-fill: #2c3e50;">
+            <font>
+                <Font name="Arial Bold" size="28"/>
+            </font>
+        </Label>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="refreshButton" text="Refresh" onAction="#refreshAnalytics"
+                style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 30;"/>
+    </HBox>
+
+    <!-- Statistics Grid -->
+    <GridPane fx:id="statsGrid" hgap="20" vgap="20">
+        <padding>
+            <Insets top="20" bottom="20"/>
+        </padding>
+
+        <!-- Row 0 -->
+        <VBox fx:id="totalTasksCard" spacing="10"
+              style="-fx-background-color: white; -fx-background-radius: 5; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);"
+              prefWidth="220" prefHeight="100"
+              GridPane.columnIndex="0" GridPane.rowIndex="0">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+            <Label text="Total Tasks" style="-fx-text-fill: #7f8c8d;">
+                <font>
+                    <Font name="Arial" size="14"/>
+                </font>
+            </Label>
+            <Label fx:id="totalTasksLabel" text="0" style="-fx-text-fill: #2c3e50;">
+                <font>
+                    <Font name="Arial Bold" size="24"/>
+                </font>
+            </Label>
+        </VBox>
+
+        <VBox fx:id="completedTasksCard" spacing="10"
+              style="-fx-background-color: white; -fx-background-radius: 5; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);"
+              prefWidth="220" prefHeight="100"
+              GridPane.columnIndex="1" GridPane.rowIndex="0">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+            <Label text="Completed" style="-fx-text-fill: #7f8c8d;">
+                <font>
+                    <Font name="Arial" size="14"/>
+                </font>
+            </Label>
+            <Label fx:id="completedTasksLabel" text="0" style="-fx-text-fill: #2c3e50;">
+                <font>
+                    <Font name="Arial Bold" size="24"/>
+                </font>
+            </Label>
+        </VBox>
+
+        <VBox fx:id="pendingTasksCard" spacing="10"
+              style="-fx-background-color: white; -fx-background-radius: 5; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);"
+              prefWidth="220" prefHeight="100"
+              GridPane.columnIndex="2" GridPane.rowIndex="0">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+            <Label text="Pending" style="-fx-text-fill: #7f8c8d;">
+                <font>
+                    <Font name="Arial" size="14"/>
+                </font>
+            </Label>
+            <Label fx:id="pendingTasksLabel" text="0" style="-fx-text-fill: #2c3e50;">
+                <font>
+                    <Font name="Arial Bold" size="24"/>
+                </font>
+            </Label>
+        </VBox>
+
+        <VBox fx:id="completionRateCard" spacing="10"
+              style="-fx-background-color: white; -fx-background-radius: 5; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);"
+              prefWidth="220" prefHeight="100"
+              GridPane.columnIndex="3" GridPane.rowIndex="0">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+            <Label text="Completion Rate" style="-fx-text-fill: #7f8c8d;">
+                <font>
+                    <Font name="Arial" size="14"/>
+                </font>
+            </Label>
+            <Label fx:id="completionRateLabel" text="0%" style="-fx-text-fill: #2c3e50;">
+                <font>
+                    <Font name="Arial Bold" size="24"/>
+                </font>
+            </Label>
+        </VBox>
+
+        <!-- Row 1 -->
+        <VBox fx:id="overdueTasksCard" spacing="10"
+              style="-fx-background-color: white; -fx-background-radius: 5; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);"
+              prefWidth="220" prefHeight="100"
+              GridPane.columnIndex="0" GridPane.rowIndex="1">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+            <Label text="Overdue Tasks" style="-fx-text-fill: #7f8c8d;">
+                <font>
+                    <Font name="Arial" size="14"/>
+                </font>
+            </Label>
+            <Label fx:id="overdueTasksLabel" text="0" style="-fx-text-fill: #2c3e50;">
+                <font>
+                    <Font name="Arial Bold" size="24"/>
+                </font>
+            </Label>
+        </VBox>
+
+        <VBox fx:id="avgCompletionCard" spacing="10"
+              style="-fx-background-color: white; -fx-background-radius: 5; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);"
+              prefWidth="220" prefHeight="100"
+              GridPane.columnIndex="1" GridPane.rowIndex="1">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+            <Label text="Avg. Completion Time" style="-fx-text-fill: #7f8c8d;">
+                <font>
+                    <Font name="Arial" size="14"/>
+                </font>
+            </Label>
+            <Label fx:id="avgCompletionLabel" text="0 mins" style="-fx-text-fill: #2c3e50;">
+                <font>
+                    <Font name="Arial Bold" size="24"/>
+                </font>
+            </Label>
+        </VBox>
+
+        <VBox fx:id="totalEstimatedCard" spacing="10"
+              style="-fx-background-color: white; -fx-background-radius: 5; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);"
+              prefWidth="220" prefHeight="100"
+              GridPane.columnIndex="2" GridPane.rowIndex="1">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+            <Label text="Total Estimated Time" style="-fx-text-fill: #7f8c8d;">
+                <font>
+                    <Font name="Arial" size="14"/>
+                </font>
+            </Label>
+            <Label fx:id="totalEstimatedLabel" text="0 mins" style="-fx-text-fill: #2c3e50;">
+                <font>
+                    <Font name="Arial Bold" size="24"/>
+                </font>
+            </Label>
+        </VBox>
+    </GridPane>
+
+    <!-- Charts Section -->
+    <HBox spacing="20" VBox.vgrow="ALWAYS">
+        <!-- Priority Distribution Chart -->
+        <VBox spacing="10" style="-fx-background-color: white; -fx-background-radius: 5; -fx-padding: 20;" HBox.hgrow="ALWAYS">
+            <Label text="Tasks by Priority" style="-fx-text-fill: #2c3e50;">
+                <font>
+                    <Font name="Arial Bold" size="16"/>
+                </font>
+            </Label>
+            <BarChart fx:id="priorityChart" prefHeight="400" animated="true">
+                <xAxis>
+                    <CategoryAxis fx:id="priorityXAxis" label="Priority Level"/>
+                </xAxis>
+                <yAxis>
+                    <NumberAxis fx:id="priorityYAxis" label="Number of Tasks" minorTickVisible="false"/>
+                </yAxis>
+            </BarChart>
+        </VBox>
+
+        <!-- Status Distribution Chart -->
+        <VBox spacing="10" style="-fx-background-color: white; -fx-background-radius: 5; -fx-padding: 20;" HBox.hgrow="ALWAYS">
+            <Label text="Task Status Distribution" style="-fx-text-fill: #2c3e50;">
+                <font>
+                    <Font name="Arial Bold" size="16"/>
+                </font>
+            </Label>
+            <PieChart fx:id="statusPieChart" prefHeight="400" animated="true" legendVisible="true"/>
+        </VBox>
+    </HBox>
+
+</VBox>
